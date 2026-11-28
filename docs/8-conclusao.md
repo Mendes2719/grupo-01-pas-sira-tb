@@ -16,11 +16,11 @@ O SQLite atende o volume de um município, mas aceita uma escrita por vez e não
 
 O teste de arquitetura confere o módulo de onde vem cada importação, mas não o nome importado de dentro dele: `from sira.risco import http` passaria, mesmo com `http` sendo interno. Hoje só o `app.py` faz isso, de propósito, mas a verificação não pegaria o mesmo erro em outro lugar.
 
-Sem a interface web, o fluxo foi validado só pela documentação interativa do FastAPI, o que não mostra se as telas previstas vão precisar de algo que a API ainda não oferece.
+A interface web do PI ficou pronta falando com a API de lá, então o fluxo desta API foi validado só pela documentação interativa do FastAPI, o que não mostra se as telas vão precisar de algo que ela ainda não oferece.
 
 ## O que faríamos diferente
 
-Leríamos os critérios de aceitação de cada requisito antes de escrever o ADR correspondente, o que teria evitado o JWT. Também escreveríamos desde o começo um teste de ponta a ponta pela API, com o modelo real, cobrindo login, cadastro e lista, e combinaríamos com quem vai construir a interface o contrato das rotas antes de implementar a lista e os indicadores.
+Leríamos os critérios de aceitação de cada requisito antes de escrever o ADR correspondente, o que teria evitado o JWT. Também escreveríamos desde o começo um teste de ponta a ponta pela API, com o modelo real, cobrindo login, cadastro e lista, e combinaríamos com a interface do PI o contrato das rotas antes de implementar a lista e os indicadores, para as duas partes não seguirem caminhos separados.
 
 ## Referências
 
