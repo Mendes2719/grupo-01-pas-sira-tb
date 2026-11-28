@@ -8,7 +8,7 @@ O SIRA-TB estima, no momento da notificação, a probabilidade de o paciente aba
 
 ## Escopo
 
-Entra neste repositório a API que a aplicação web vai consumir:
+Entra neste repositório a API do SIRA-TB, que a aplicação web do PI vai passar a consumir:
 
 - login e logout de quem usa o sistema;
 - cadastro do caso com a estimativa, a faixa de risco e os fatores, guardados junto com a versão do modelo;
@@ -16,11 +16,11 @@ Entra neste repositório a API que a aplicação web vai consumir:
 - a ficha de notificação com os campos obrigatórios, montada a partir do modelo;
 - logs estruturados e um ponto de saúde para quem opera o sistema.
 
-Fica de fora a interface web em React prevista no PI, o pipeline de dados e o treino do modelo, que continuam no repositório do PI e entregam aqui só a pasta `modelo/`, a integração com o SINAN, qualquer diagnóstico ou recomendação clínica e os módulos de carteira de pacientes e de análise territorial, que ficam para o TCC.
+Fica de fora o que continua no repositório do PI: a interface web em React, que o PI terminou e que ainda fala com a API de lá, o pipeline de dados e o treino do modelo, que entregam aqui só a pasta `modelo/`. Também ficam de fora a integração com o SINAN, qualquer diagnóstico ou recomendação clínica e os módulos de carteira de pacientes e de análise territorial, que ficam para o TCC.
 
 ## O que já existia no PI e o que este trabalho mudou
 
-O PI entregou o modelo treinado e uma API em dois arquivos, que estão no [commit inicial](https://github.com/Mendes2719/grupo-01-pas-sira-tb/tree/861f231287aa64f5da8e2f96cf0e885aa0c5bea9/legado): `prever.py`, com a classe `Preditor` que valida a ficha, monta as variáveis, roda o XGBoost e explica a estimativa, e `api.py`, com as rotas `/saude`, `/campos`, `/prever` e `/priorizar`. Não havia banco, login nem lista guardada, e a API carregava o modelo já no import.
+Quando este trabalho começou, o PI tinha o modelo treinado e uma API em dois arquivos, que estão no [commit inicial](https://github.com/Mendes2719/grupo-01-pas-sira-tb/tree/861f231287aa64f5da8e2f96cf0e885aa0c5bea9/legado): `prever.py`, com a classe `Preditor` que valida a ficha, monta as variáveis, roda o XGBoost e explica a estimativa, e `api.py`, com as rotas `/saude`, `/campos`, `/prever` e `/priorizar`. Não havia banco, login nem lista guardada, e a API carregava o modelo já no import. Depois disso o PI seguiu no repositório dele e ganhou interface web, login e banco próprios, que não fazem parte deste trabalho.
 
 Neste trabalho o código virou um monolito modular, com os módulos acesso, casos e risco organizados em portas e adaptadores e uma função de aptidão no CI ([PR #2](https://github.com/Mendes2719/grupo-01-pas-sira-tb/pull/2)). O preditor do PI ficou em `legado/` sem alteração, atrás de um adaptador ([PR #5](https://github.com/Mendes2719/grupo-01-pas-sira-tb/pull/5)), e o resto do sistema foi construído em volta dele: persistência em SQLite com a estimativa congelada ([PR #6](https://github.com/Mendes2719/grupo-01-pas-sira-tb/pull/6)), login ([PR #7](https://github.com/Mendes2719/grupo-01-pas-sira-tb/pull/7)), depois trocado por uma sessão que o logout encerra ([PR #9](https://github.com/Mendes2719/grupo-01-pas-sira-tb/pull/9)), cadastro e consulta de casos ([PR #8](https://github.com/Mendes2719/grupo-01-pas-sira-tb/pull/8)), lista priorizada ([PR #10](https://github.com/Mendes2719/grupo-01-pas-sira-tb/pull/10)) e indicadores ([PR #13](https://github.com/Mendes2719/grupo-01-pas-sira-tb/pull/13)).
 

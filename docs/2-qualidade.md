@@ -4,7 +4,7 @@ Os três atributos que mais pesam no SIRA-TB, com os nomes e as métricas da tab
 
 ## Modificabilidade
 
-**Por que ele, e não outro.** O modelo é retreinado a cada ano fechado no SINAN, a interface web ainda vai ser construída e o TCC vai acrescentar os módulos de carteira de pacientes e de análise territorial. O sistema vai mudar muito mais do que vai crescer em carga, já que um município tem algumas centenas de notificações por mês, e por isso escalabilidade e disponibilidade ficaram abaixo.
+**Por que ele, e não outro.** O modelo é retreinado a cada ano fechado no SINAN, a interface web do PI ainda vai passar a usar esta API e o TCC vai acrescentar os módulos de carteira de pacientes e de análise territorial. O sistema vai mudar muito mais do que vai crescer em carga, já que um município tem algumas centenas de notificações por mês, e por isso escalabilidade e disponibilidade ficaram abaixo.
 
 **Decisão.** Monolito modular com fronteira verificada no CI (ADR 0001), portas e adaptadores dentro de cada módulo (ADR 0002) e o preditor do PI atrás de um adaptador (ADR 0003).
 
