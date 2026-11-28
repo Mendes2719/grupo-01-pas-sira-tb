@@ -85,7 +85,7 @@ C4Context
 
 ### Nível 2, contêineres
 
-A aplicação web ainda não existe e está no diagrama porque é ela que vai consumir a API; enquanto isso, a API é usada pela documentação interativa em `/docs`.
+A aplicação web foi construída no repositório do PI e ainda fala com a API de lá. Ela aparece no diagrama porque é quem vai consumir esta API, e enquanto isso a API é usada pela documentação interativa em `/docs`.
 
 ```mermaid
 C4Container
@@ -93,7 +93,7 @@ C4Container
     Person(profissional, "Profissional de saúde", "Notifica o caso e decide quem recebe TDO")
     System_Ext(pipeline, "Pipeline de dados do PI", "Trata os microdados do SINAN e treina o modelo")
     System_Boundary(sira, "SIRA-TB") {
-        Container(web, "Aplicação web", "React e TypeScript, prevista no PI", "Telas de login, cadastro, lista e detalhe")
+        Container(web, "Aplicação web", "React e TypeScript, no repositório do PI", "Telas de login, cadastro, lista e detalhe")
         ContainerDb(modelo, "Modelo", "XGBoost em JSON", "modelo.json e metadados.json")
         Container(api, "API do SIRA-TB", "Python, FastAPI e Uvicorn", "Monolito modular com os módulos acesso, casos e risco")
         ContainerDb(banco, "Banco", "SQLite", "Usuários, sessões e casos com a estimativa congelada")
