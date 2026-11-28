@@ -5,4 +5,6 @@ C4Context
     System_Ext(pipeline, "Pipeline de dados do PI", "Trata os microdados do SINAN e treina o modelo")
     Rel(profissional, sira, "chamada: cadastra casos e consulta a lista", "HTTPS")
     Rel(pipeline, sira, "arquivo: entrega modelo.json e metadados.json", "JSON")
-    UpdateLayoutConfig($c4ShapeInRow="3", $c4BoundaryInRow="1")
+    UpdateRelStyle(profissional, sira, $textColor="#8b949e", $lineColor="#8b949e")
+    UpdateRelStyle(pipeline, sira, $textColor="#8b949e", $lineColor="#8b949e")
+    UpdateLayoutConfig($c4ShapeInRow="1", $c4BoundaryInRow="1")

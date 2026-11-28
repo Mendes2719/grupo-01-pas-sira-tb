@@ -78,12 +78,14 @@ C4Context
     System_Ext(pipeline, "Pipeline de dados do PI", "Trata os microdados do SINAN e treina o modelo")
     Rel(profissional, sira, "chamada: cadastra casos e consulta a lista", "HTTPS")
     Rel(pipeline, sira, "arquivo: entrega modelo.json e metadados.json", "JSON")
-    UpdateLayoutConfig($c4ShapeInRow="3", $c4BoundaryInRow="1")
+    UpdateRelStyle(profissional, sira, $textColor="#8b949e", $lineColor="#8b949e")
+    UpdateRelStyle(pipeline, sira, $textColor="#8b949e", $lineColor="#8b949e")
+    UpdateLayoutConfig($c4ShapeInRow="1", $c4BoundaryInRow="1")
 ```
 
 ### Nível 2, contêineres
 
-A aplicação web ainda não existe e está no diagrama porque é ela que vai consumir a API; enquanto isso, a API é usada pela documentação interativa em `/docs`.
+A aplicação web foi construída no repositório do PI e ainda fala com a API de lá. Ela aparece no diagrama porque é quem vai consumir esta API, e enquanto isso a API é usada pela documentação interativa em `/docs`.
 
 ```mermaid
 C4Container
@@ -91,17 +93,22 @@ C4Container
     Person(profissional, "Profissional de saúde", "Notifica o caso e decide quem recebe TDO")
     System_Ext(pipeline, "Pipeline de dados do PI", "Trata os microdados do SINAN e treina o modelo")
     System_Boundary(sira, "SIRA-TB") {
-        Container(web, "Aplicação web", "React e TypeScript, prevista no PI", "Telas de login, cadastro, lista e detalhe")
+        Container(web, "Aplicação web", "React e TypeScript, no repositório do PI", "Telas de login, cadastro, lista e detalhe")
+        ContainerDb(modelo, "Modelo", "XGBoost em JSON", "modelo.json e metadados.json")
         Container(api, "API do SIRA-TB", "Python, FastAPI e Uvicorn", "Monolito modular com os módulos acesso, casos e risco")
         ContainerDb(banco, "Banco", "SQLite", "Usuários, sessões e casos com a estimativa congelada")
-        ContainerDb(modelo, "Modelo", "XGBoost em JSON", "modelo.json e metadados.json")
     }
     Rel(profissional, web, "chamada: usa", "HTTPS")
     Rel(web, api, "chamada: login, cadastro, lista e indicadores", "HTTPS e JSON")
     Rel(api, banco, "arquivo: lê e grava", "sqlite3")
     Rel(api, modelo, "arquivo: carrega na subida", "JSON")
     Rel(pipeline, modelo, "arquivo: gera a cada retreino", "JSON")
-    UpdateLayoutConfig($c4ShapeInRow="3", $c4BoundaryInRow="1")
+    UpdateRelStyle(profissional, web, $textColor="#8b949e", $lineColor="#8b949e", $offsetY="-30")
+    UpdateRelStyle(web, api, $textColor="#8b949e", $lineColor="#8b949e", $offsetX="-90")
+    UpdateRelStyle(api, banco, $textColor="#8b949e", $lineColor="#8b949e", $offsetY="65")
+    UpdateRelStyle(api, modelo, $textColor="#8b949e", $lineColor="#8b949e", $offsetX="50", $offsetY="15")
+    UpdateRelStyle(pipeline, modelo, $textColor="#8b949e", $lineColor="#8b949e")
+    UpdateLayoutConfig($c4ShapeInRow="2", $c4BoundaryInRow="1")
 ```
 
 ### Nível 3, componentes da API
@@ -128,7 +135,7 @@ flowchart TB
     legado -->|"arquivo"| modelo
     acesso -->|"arquivo"| banco
     casos -->|"arquivo"| banco
-    style api fill:#ffffff,stroke:#444444,stroke-dasharray: 6 4
+    style api fill:transparent,stroke:#8b949e,stroke-dasharray: 6 4
 ```
 
 ## Sequência do cadastro de um caso
