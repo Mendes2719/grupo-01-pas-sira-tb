@@ -2,7 +2,7 @@
 
 Sistema de Identificação de Risco de Abandono do Tratamento de Tuberculose. A partir dos dados da notificação, estima a probabilidade de o paciente abandonar o tratamento, mostra os fatores que mais pesaram nessa estimativa e ordena os pacientes por risco, para ajudar a equipe de saúde a decidir quem recebe o Tratamento Diretamente Observado.
 
-Trabalho final de Padrões e Arquitetura de Software, PUC-Campinas, 2026-2, grupo 1. O ponto de partida é o nosso Projeto Integrador VI: a pasta `legado/` traz o preditor como estava no PI quando este trabalho começou, e `modelo/` traz o modelo treinado com os microdados do SINAN.
+Trabalho final de Padrões e Arquitetura de Software, PUC-Campinas, 2026-2, grupo 1. O ponto de partida é o nosso Projeto Integrador VI, que fica no repositório [Mendes2719/sira-tb](https://github.com/Mendes2719/sira-tb): a pasta `legado/` traz o preditor como estava no PI quando este trabalho começou, e `modelo/` traz o modelo treinado com os microdados do SINAN.
 
 ## Integrantes
 
