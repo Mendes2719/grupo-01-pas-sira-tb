@@ -12,6 +12,9 @@ Trabalho final de Padrões e Arquitetura de Software, PUC-Campinas, 2026-2, grup
 | Mateo Shimizu Arbulu | 24013271 | [MateoZk](https://github.com/MateoZk) |
 | Murilo de Santana Mendes | 24012855 | [Mendes2719](https://github.com/Mendes2719) |
 | Pedro Henrique Lange Souza | 24008468 | [Pedro-lange](https://github.com/Pedro-lange) |
+| Rafael Zilioti Zorzetto | 22008059 | |
+
+O Rafael entrou no grupo com o trabalho já pronto, com autorização do professor, e por isso não aparece nos commits nem nas revisões.
 
 ## Como rodar
 
